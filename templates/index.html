@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="AI-powered content generator for educators. Create engaging lesson plans and presentations instantly.">
+    <meta name="keywords" content="AI, education, content generator, teaching, lesson plans">
+    <title>🤖 AI Content Creator for Educators</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+    <div class="container">
+        <h1>🎓 AI Content Creator</h1>
+        <p class="subtitle">Transform your teaching materials with AI-powered content generation</p>
+        <div class="tabs">
+            <button class="tab-button active" onclick="showTab('topic', event)">Topic Only</button>
+            <button class="tab-button" onclick="showTab('url', event)">URL Only</button>
+            <button class="tab-button" onclick="showTab('file', event)">File Upload Only</button>
+            <button class="tab-button" onclick="showTab('combo', event)">Topic + File + URL</button>
+        </div>
+
+        <form id="content-form" enctype="multipart/form-data">
+            <div id="topic-tab" class="tab-content active">
+                <label for="topic">Topic:</label>
+                <input type="text" id="topic" name="topic" placeholder="Enter a topic (e.g., Photosynthesis)">
+            </div>
+            <div id="url-tab" class="tab-content">
+                <label for="url">URL:</label>
+                <input type="url" id="url" name="url" placeholder="https://example.com/article">
+            </div>
+            <div id="file-tab" class="tab-content">
+                <label for="file">Upload File (PDF, DOCX, TXT):</label>
+                <input type="file" id="file" name="file" accept=".pdf,.docx,.txt">
+            </div>
+            <div id="combo-tab" class="tab-content">
+                <label for="combo-topic">Topic:</label>
+                <input type="text" id="combo-topic" name="topic">
+                <label for="combo-url">URL:</label>
+                <input type="url" id="combo-url" name="url">
+                <label for="combo-file">Upload File (PDF, DOCX, TXT):</label>
+                <input type="file" id="combo-file" name="file" accept=".pdf,.docx,.txt">
+            </div>
+
+            <div class="output-options">
+                <label>Output Type:</label>
+                <input type="radio" id="raw" name="output_type" value="raw" checked>
+                <label for="raw">Raw Text</label>
+                <input type="radio" id="ppt" name="output_type" value="ppt">
+                <label for="ppt">PowerPoint</label>
+            </div>
+
+            <div id="ppt-options" class="ppt-options" style="display: none;">
+                <label for="slide_count">Number of Slides (2-10):</label>
+                <input type="number" id="slide_count" name="slide_count" min="2" max="10" value="5">
+            </div>
+
+            <button type="submit" id="submit-btn">Generate Content</button>
+        </form>
+
+        <div id="output" class="output"></div>
+    </div>
+
+    <script src="{{ url_for('static', filename='js/script.js') }}"></script>
+</body>
+</html>
