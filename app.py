@@ -2,8 +2,8 @@
 AI-Powered Content Creator for Educators
 A Flask web application that generates classroom teaching content using AI.
 
-Author: Your Name
-Date: 2024
+Author: Khushal
+Date: 2025
 Version: 1.0
 """
 
